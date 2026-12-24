@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ThatClip</title>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header data-tauri-drag-region>
+  <input id="words" type="text" placeholder="Describe the moment" aria-label="Describe the moment" autocomplete="off" autocorrect="off" spellcheck="false" autofocus>
+  <button id="open-folders" class="plain" hidden>Folders</button>
+</header>
+
+<main id="page">
+  <section id="welcome" hidden>
+    <h1>Find a moment in your videos by describing it</h1>
+    <p>Choose a folder. ThatClip looks at one frame from every second of video in it, then finds the ones that match your words. It all happens on this computer, and your videos are never changed.</p>
+    <p id="first-download" hidden>The first time, it downloads its search model, which is 1.7 GB.</p>
+    <button id="first-folder" class="main">Choose a folder</button>
+  </section>
+  <div id="grid" aria-live="polite"></div>
+  <p id="note" hidden></p>
+  <button id="more" class="plain" hidden>Show more matches</button>
+</main>
+
+<footer id="bar" hidden>
+  <span id="bar-text"></span>
+  <progress id="bar-progress" max="1" value="0" hidden></progress>
+  <button id="bar-button" class="plain" hidden></button>
+</footer>
+
+<dialog id="folders" aria-labelledby="folders-title">
+  <h2 id="folders-title">Folders</h2>
+  <ul id="folder-list"></ul>
+  <p id="folder-problem" class="problem" hidden></p>
+  <label><input id="breaks" type="checkbox"> <span>Rest for 2 minutes after every 5 minutes of indexing, so the computer stays cool</span></label>
+  <div class="actions">
+    <button id="add-folder" class="main" autofocus>Add a folder</button>
+    <button id="rescan" class="plain">Check for new videos</button>
+    <button id="close-folders" class="plain">Close</button>
+  </div>
+</dialog>
+
+<dialog id="viewer" aria-label="Video">
+  <div id="stage"><video id="video" playsinline controls></video><img id="still" alt="" hidden></div>
+  <div id="viewer-trace"></div>
+  <div id="viewer-info">
+    <div><strong id="viewer-name"></strong><span id="viewer-folder"></span></div>
+    <span id="viewer-problem" class="problem" hidden></span>
+    <button id="viewer-open" class="plain" hidden>Open in video player</button>
+    <button id="viewer-show" class="plain"></button>
+    <button id="viewer-close" class="plain">Close</button>
+  </div>
+</dialog>
+</body>
+</html>

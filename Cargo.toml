@@ -1,0 +1,47 @@
+[package]
+name = "thatclip"
+version = "0.1.0"
+edition = "2024"
+description = "Find a moment in your videos by describing it"
+repository = "https://github.com/mcaupybugs/ThatClip"
+default-run = "thatclip"
+
+[lib]
+name = "thatclip"
+
+[dependencies]
+anyhow = "1"
+candle-core = "0.11.1"
+candle-nn = "0.11.1"
+half = "2.7"
+image = { version = "0.25.10", default-features = false, features = ["jpeg"] }
+instant-clip-tokenizer = "0.1.0"
+rayon = "1.12"
+rusqlite = { version = "0.40", features = ["bundled"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+tauri = { version = "2.8", features = ["protocol-asset"] }
+tauri-plugin-dialog = "2"
+tauri-plugin-opener = "2"
+ureq = "3"
+walkdir = "2"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+candle-core = { version = "0.11.1", features = ["metal"] }
+candle-nn = { version = "0.11.1", features = ["metal"] }
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[features]
+# Windows and Linux with an NVIDIA card and the CUDA toolkit installed.
+cuda = ["candle-core/cuda", "candle-nn/cuda"]
+
+[profile.release]
+lto = "thin"
+strip = true
+
+# Image resizing and the model are far too slow without this.
+[profile.dev.package."*"]
+opt-level = 3

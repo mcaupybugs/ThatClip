@@ -1,0 +1,37 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "ThatClip",
+  "version": "0.1.0",
+  "identifier": "com.mcaupybugs.thatclip",
+  "build": { "frontendDist": "ui" },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "title": "ThatClip",
+        "width": 1180,
+        "height": 800,
+        "minWidth": 640,
+        "minHeight": 480,
+        "titleBarStyle": "Overlay",
+        "hiddenTitle": true,
+        "trafficLightPosition": { "x": 20, "y": 36 },
+        "backgroundColor": "#191919",
+        "theme": "Dark"
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; img-src 'self' frame: http://frame.localhost; media-src asset: http://asset.localhost; connect-src ipc: http://ipc.localhost",
+      "assetProtocol": { "enable": true, "scope": [] }
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["app", "nsis", "deb", "appimage"],
+    "category": "Video",
+    "shortDescription": "Find a moment in your videos by describing it",
+    "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.icns", "icons/icon.ico"],
+    "macOS": { "signingIdentity": "-", "minimumSystemVersion": "13.0" },
+    "linux": { "deb": { "depends": ["ffmpeg"] } }
+  }
+}

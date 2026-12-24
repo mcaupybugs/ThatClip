@@ -1,0 +1,6 @@
+/target
+/dist
+/gen
+/env.sh
+.DS_Store
+._*

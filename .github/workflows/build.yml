@@ -1,0 +1,87 @@
+name: build
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["*.md"]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+# macOS is built locally: its minutes cost ten times as much on a private repository.
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: linux-x64, os: ubuntu-22.04, bundles: "deb,appimage" }
+          - { name: windows-x64, os: windows-2022, bundles: nsis }
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: ${{ matrix.name }}
+      - uses: actions/cache@v4
+        with:
+          path: smoke/model.safetensors
+          key: model-1
+          enableCrossOsArchive: true
+      - name: Linux libraries
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -yq libwebkit2gtk-4.1-dev librsvg2-dev libfuse2 xvfb openbox xdotool imagemagick dbus-x11 ffmpeg
+      - name: ffmpeg
+        if: runner.os == 'Windows'
+        run: choco install ffmpeg -y --no-progress
+
+      - name: Unit tests
+        run: cargo test --release
+      - name: Package
+        run: npx --yes @tauri-apps/cli@2 build --bundles ${{ matrix.bundles }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: thatclip-${{ matrix.name }}
+          path: |
+            target/release/bundle/deb/*.deb
+            target/release/bundle/appimage/*.AppImage
+            target/release/bundle/nsis/*.exe
+
+      - name: Download, index and search
+        run: |
+          cargo build --release --example thatclip-cli
+          cli=target/release/examples/thatclip-cli
+          mkdir -p smoke/videos smoke/data
+          [ -f smoke/model.safetensors ] || $cli fetch smoke/model.safetensors
+          ffmpeg -v error -y -f lavfi -i "smptehdbars=s=640x360:r=10:d=4" -f lavfi -i "mandelbrot=s=640x360:r=10:start_scale=0.5" \
+            -filter_complex "[1]trim=duration=4,setsar=1[b];[0]setsar=1[a];[a][b]concat=n=2" -t 8 -c:v libx264 -pix_fmt yuv420p smoke/videos/patterns.mp4
+          here="$PWD"; [ "$RUNNER_OS" = Windows ] && here="$(cygpath -m "$PWD")"
+          $cli index smoke/data smoke/model.safetensors "$here/smoke/videos"
+          echo "{\"model\": \"$here/smoke/model.safetensors\", \"cooling_breaks\": false}" > smoke/data/settings.json
+          $cli search smoke/data smoke/model.safetensors "television colour bars" | tee bars.txt
+          $cli search smoke/data smoke/model.safetensors "a colourful fractal" | tee fractal.txt
+          grep -qE " [0-3]s " bars.txt
+          grep -qE " [4-7]s " fractal.txt
+      - name: Install and open the app (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get install -yq ./target/release/bundle/deb/*.deb
+          THATCLIP_DATA="$PWD/smoke/data" dbus-run-session xvfb-run -a -s "-screen 0 1280x860x24" tests/window-linux.sh
+      - name: Install and open the app (Windows)
+        if: runner.os == 'Windows'
+        shell: powershell
+        run: tests/window-windows.ps1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pictures-${{ matrix.name }}
+          path: smoke/*.png

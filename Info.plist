@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>NSRemovableVolumesUsageDescription</key>
+  <string>ThatClip reads the videos in the folders you choose so you can search them. It never changes them.</string>
+  <key>NSNetworkVolumesUsageDescription</key>
+  <string>ThatClip reads the videos in the folders you choose so you can search them. It never changes them.</string>
+  <key>NSDesktopFolderUsageDescription</key>
+  <string>ThatClip reads the videos in the folders you choose so you can search them. It never changes them.</string>
+  <key>NSDocumentsFolderUsageDescription</key>
+  <string>ThatClip reads the videos in the folders you choose so you can search them. It never changes them.</string>
+  <key>NSDownloadsFolderUsageDescription</key>
+  <string>ThatClip reads the videos in the folders you choose so you can search them. It never changes them.</string>
+</dict>
+</plist>
