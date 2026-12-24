@@ -111,6 +111,8 @@ async function refresh() {
     if (list.length) note = "These are the closest matches, even when nothing fits well. If none is right, describe what you would see in the picture.";
   } else if (state.videos) {
     list = await invoke("browse", { limit: 120 });
+  } else if (state.progress.running) {
+    note = "Your videos appear here as they are indexed. You can search as soon as the first one is in.";
   }
   if (turn !== asked) return;
   shownVideos = state.videos;

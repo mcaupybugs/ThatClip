@@ -32,6 +32,7 @@ header { display: flex; align-items: center; gap: 12px; height: 76px; flex: none
 #welcome { max-width: 520px; padding-top: 13vh; }
 #welcome h1 { margin: 0 0 14px; font-size: 32px; line-height: 1.15; font-weight: 650; letter-spacing: -.022em; text-wrap: balance; }
 #welcome p { margin: 0 0 26px; color: var(--dim); font-size: 16px; line-height: 1.5; }
+#welcome p + p { margin-top: -14px; }
 #note { max-width: 60ch; margin: 28px 0 8px; color: var(--dim); }
 #more { margin-left: -10px; }
 

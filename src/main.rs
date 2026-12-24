@@ -90,12 +90,15 @@ struct Status {
 fn status(app: State<Shared>) -> Answer<Status> {
     let folders = app.store.lock().unwrap().folders().map_err(say)?;
     let videos = app.videos.read().unwrap();
+    let mut progress = app.progress.lock().unwrap().clone();
+    // The button answers at once, even while the model is still loading.
+    progress.paused = progress.running && app.control.paused.load(Relaxed);
     Ok(Status {
         os: std::env::consts::OS,
         folders,
         videos: videos.len(),
         seconds: videos.iter().map(|v| v.duration).sum(),
-        progress: app.progress.lock().unwrap().clone(),
+        progress,
         model_ready: app.model().is_file(),
         model_size: fetch::SIZE,
         downloaded: *app.downloaded.lock().unwrap(),
@@ -126,8 +129,9 @@ fn remove_folder(app: State<Shared>, id: i64) -> Answer<()> {
 }
 
 #[tauri::command(async)]
-fn pause(app: State<Shared>, on: bool) {
+fn pause(handle: AppHandle, app: State<Shared>, on: bool) {
     app.control.paused.store(on, Relaxed);
+    let _ = handle.emit("changed", ());
 }
 
 #[tauri::command(async)]
