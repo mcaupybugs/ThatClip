@@ -14,6 +14,7 @@ fn main() -> anyhow::Result<()> {
         let t = Instant::now();
         let mut frames = 0;
         index::run(&db, m, std::env::var_os("BREAKS").is_some(), &Default::default(), |p| println!("{:>4.0}s {p:?}", t.elapsed().as_secs_f32()), |v| frames += v.secs.len(), |g| println!("gone {g:?}"))?;
+        for (path, why) in s.failures()? { println!("couldn't read {path}: {why}"); }
         println!("{frames} frames in {:.1?}", t.elapsed());
     } else {
         let videos = Store::open(&db)?.load()?;

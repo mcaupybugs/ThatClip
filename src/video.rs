@@ -73,9 +73,8 @@ impl Info {
 
 pub fn probe(path: &Path) -> Result<Info> {
     let out = command("ffprobe")
-        .args(["-v", "error", "-select_streams", "v:0", "-show_entries"])
-        .arg("stream=width,height,pix_fmt:stream_side_data=rotation:format=duration")
-        .args(["-of", "json"])
+        // Plain on purpose: ffprobe before version 5 refuses to pick out the rotation by name.
+        .args(["-v", "error", "-select_streams", "v:0", "-show_streams", "-show_format", "-of", "json"])
         .arg(path)
         .output()
         .context("could not start ffprobe")?;

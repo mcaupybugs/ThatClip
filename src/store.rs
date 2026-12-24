@@ -101,6 +101,13 @@ impl Store {
         Ok(rows.collect::<Result<_, _>>()?)
     }
 
+    /// Videos that couldn't be read, and why.
+    pub fn failures(&self) -> Result<Vec<(String, String)>> {
+        let mut q = self.db.prepare("SELECT path, error FROM videos WHERE error IS NOT NULL ORDER BY path")?;
+        let rows = q.query_map([], |r| Ok((r.get(0)?, r.get(1)?)))?;
+        Ok(rows.collect::<Result<_, _>>()?)
+    }
+
     pub fn known(&self, folder: i64) -> Result<HashMap<String, Known>> {
         let mut q = self.db.prepare("SELECT path, id, size, modified FROM videos WHERE folder = ?")?;
         let rows = q.query_map([folder], |r| {
