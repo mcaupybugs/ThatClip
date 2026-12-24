@@ -30,8 +30,10 @@ function tile(hit) {
     if (playing && playing !== b) playing.stop();
     playing = b;
     if (!video) {
-      video = Object.assign(el("video"), { muted: true, loop: true, playsInline: true, src: `clips/${hit.clip}.mp4#t=${hit.sec}`, poster: img.src });
+      video = Object.assign(el("video"), { muted: true, playsInline: true, src: `clips/${hit.clip}.mp4#t=${hit.sec}`, poster: img.src });
       video.ontimeupdate = () => { if (!video.paused) at(video.currentTime); };
+      // Goes round the match, not back to the start of the clip.
+      video.onended = () => { video.currentTime = Math.max(0, Math.min(hit.sec, video.duration - 3)); video.play().catch(() => {}); };
       pic.append(video);
     }
     video.play().catch(() => {});
