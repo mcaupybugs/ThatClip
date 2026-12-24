@@ -1,0 +1,81 @@
+/* The same neutral grey as the app, so the page never tints the footage. Yellow only marks a match. */
+:root { color-scheme: dark; --back: #191919; --line: #333; --text: #ededed; --dim: #a6a6a6; font: 17px/1.55 system-ui, "Segoe UI", sans-serif; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0 auto; max-width: 1360px; padding: 0 40px; background: var(--back); color: var(--text); }
+a { color: inherit; text-underline-offset: 3px; text-decoration-color: #777; }
+a:hover { text-decoration-color: currentColor; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--text); outline-offset: 4px; }
+h1, h2, h3, p, dl, dd { margin: 0; }
+h1, h2 { text-wrap: balance; letter-spacing: -.025em; font-weight: 650; }
+
+header { display: flex; justify-content: space-between; align-items: center; height: 84px; }
+header a { text-decoration: none; }
+.name { display: flex; align-items: center; gap: 10px; font-weight: 600; }
+nav { display: flex; gap: 28px; color: var(--dim); }
+nav a:hover { color: var(--text); }
+
+.intro { display: grid; grid-template-columns: 1.25fr 1fr; gap: 64px; align-items: end; padding: 48px 0 56px; }
+h1 { font-size: clamp(38px, 5vw, 68px); line-height: 1.04; }
+.intro p { color: var(--dim); font-size: 19px; max-width: 46ch; }
+
+.hint, .note { color: var(--dim); font-size: 15px; }
+#searches { display: flex; flex-wrap: wrap; gap: 6px 30px; margin: 12px 0 26px; }
+#searches button { padding: 3px 0; border: 0; background: none; font-size: 22px; letter-spacing: -.012em; color: #8c8c8c; text-align: left; }
+#searches button:hover, #searches [aria-pressed=true] { color: var(--text); }
+#searches [aria-pressed=true] { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 7px; }
+
+#hits { display: grid; gap: 22px; }
+.row { display: flex; gap: 14px; }
+.hit { min-width: 0; padding: 0; border: 0; background: none; text-align: left; }
+.pic { position: relative; display: block; background: #242424; overflow: hidden; }
+.pic img, .pic video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.trace { position: relative; display: flex; align-items: center; height: 14px; margin-top: 2px; }
+.trace span { flex: 1; height: 4px; background-color: var(--line); }
+.trace i { position: absolute; top: 1px; bottom: 1px; width: 2px; margin-left: -1px; background: #fff; }
+.about { display: flex; gap: 10px; margin-top: 3px; font-size: 13px; color: var(--dim); }
+.about span { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.about time { color: var(--text); font-variant-numeric: tabular-nums; }
+.still { width: 100%; height: auto; }
+
+main > section { padding-bottom: 128px; }
+main > .intro { padding-bottom: 56px; }
+h2 { font-size: clamp(28px, 3vw, 40px); line-height: 1.12; margin-bottom: 28px; }
+.split { display: grid; grid-template-columns: 1fr 1.7fr; gap: 64px; align-items: center; }
+.split h2 { margin-bottom: 18px; }
+.split p { color: var(--dim); max-width: 44ch; }
+#strip { display: grid; grid-template-columns: repeat(8, 1fr); gap: 3px; }
+#strip img { display: block; width: 100%; aspect-ratio: 9 / 16; object-fit: cover; }
+#strip b { display: block; height: 8px; margin: 6px 0 5px; }
+#strip span { font-size: 13px; color: var(--dim); font-variant-numeric: tabular-nums; }
+#strip .best span { color: var(--text); }
+#demo { display: block; width: 100%; height: auto; background: #111; }
+#demo + .note { margin-top: 16px; max-width: 74ch; }
+
+.commands { border-top: 1px solid var(--line); margin-bottom: 18px; }
+.commands div { display: grid; grid-template-columns: 210px 1fr auto; gap: 24px; align-items: center; padding: 18px 0; border-bottom: 1px solid var(--line); }
+h3 { font-size: 16px; font-weight: 550; }
+code { font: 15px/1.5 ui-monospace, Menlo, Consolas, monospace; overflow-wrap: anywhere; }
+.commands button { min-width: 84px; padding: 8px 16px; border: 0; border-radius: 6px; background: var(--text); color: #161616; font-size: 15px; font-weight: 550; }
+.commands button:hover { background: #fff; }
+
+.questions dl { display: grid; grid-template-columns: 1fr 1fr; gap: 40px 64px; }
+dt { font-weight: 600; margin-bottom: 6px; }
+dd { color: var(--dim); max-width: 58ch; }
+dd a { color: var(--text); }
+footer { padding: 28px 0 56px; border-top: 1px solid var(--line); color: var(--dim); font-size: 15px; }
+
+@media (max-width: 860px) {
+  body { padding: 0 20px; }
+  .intro, .split, .questions dl { grid-template-columns: 1fr; gap: 28px; }
+  .intro { padding: 24px 0 44px; }
+  main > section { padding-bottom: 88px; }
+  .row { gap: 8px; }
+  #searches { flex-wrap: nowrap; gap: 24px; margin-inline: -20px; padding: 0 20px 10px; overflow-x: auto; scrollbar-width: none; }
+  #searches button { flex: none; font-size: 19px; padding: 6px 0; }
+  .commands div { grid-template-columns: 1fr auto; gap: 8px 16px; }
+  .commands code { grid-column: 1 / -1; grid-row: 2; font-size: 13.5px; }
+}
+@media (max-width: 420px) { nav { gap: 20px; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

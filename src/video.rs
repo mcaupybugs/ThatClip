@@ -21,7 +21,7 @@ pub fn is_video(p: &Path) -> bool {
     !hidden && ext.is_some_and(|e| EXTENSIONS.contains(&e.as_str()))
 }
 
-/// Next to the app first, then the PATH, then the usual places an app opened from the Dock can't see.
+/// Next to the app first, then the PATH, then the usual places an app can't see right after an install.
 fn tool(name: &'static str) -> PathBuf {
     let file = format!("{name}{}", std::env::consts::EXE_SUFFIX);
     let beside = std::env::current_exe().ok().and_then(|p| Some(p.parent()?.join(&file)));
@@ -29,6 +29,7 @@ fn tool(name: &'static str) -> PathBuf {
     beside
         .into_iter()
         .chain(std::env::split_paths(&path).map(|d| d.join(&file)))
+        .chain(std::env::var_os("LOCALAPPDATA").map(|d| Path::new(&d).join("Microsoft/WinGet/Links").join(&file)))
         .chain(["/opt/homebrew/bin", "/usr/local/bin", "/usr/bin"].map(|d| Path::new(d).join(&file)))
         .find(|p| p.is_file())
         .unwrap_or_else(|| file.into())

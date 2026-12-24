@@ -7,9 +7,13 @@ function Picture($name) {
   [System.Drawing.Graphics]::FromImage($p).CopyFromScreen(0, 0, 0, 0, $p.Size)
   $p.Save("$PWD\smoke\$name.png")
 }
-$setup = Get-ChildItem target\release\bundle\nsis\*.exe | Select-Object -First 1
-Start-Process $setup.FullName -ArgumentList "/S" -Wait
-$exe = Get-ChildItem "$env:LOCALAPPDATA\ThatClip\*.exe" | Where-Object Name -notlike "unins*" | Select-Object -First 1
+$server = Start-Process python -ArgumentList "-m http.server 8123 -d dist" -PassThru
+Start-Sleep 3
+$env:THATCLIP_RELEASE = "http://127.0.0.1:8123"
+$env:THATCLIP_NO_OPEN = "1"
+.\install.ps1
+Stop-Process -Id $server.Id
+$exe = Get-Item "$env:LOCALAPPDATA\ThatClip\thatclip.exe"
 $env:THATCLIP_DATA = "$PWD\smoke\data"
 $app = Start-Process $exe.FullName -PassThru
 Start-Sleep 15

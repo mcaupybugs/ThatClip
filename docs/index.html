@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ThatClip: find a moment in your videos by describing it</title>
+<meta name="description" content="A free app for Mac, Windows and Linux. Type what you remember and ThatClip opens the right video at the right second. Your footage stays on your computer.">
+<meta name="theme-color" content="#191919">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ThatClip">
+<meta property="og:description" content="Find a moment in your videos by describing it. Free, for Mac, Windows and Linux.">
+<meta property="og:url" content="https://mcaupybugs.github.io/ThatClip/">
+<meta property="og:image" content="https://mcaupybugs.github.io/ThatClip/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="page.js"></script>
+</head>
+<body>
+<header>
+  <a class="name" href="#top"><img src="favicon.svg" alt="" width="26" height="26">ThatClip</a>
+  <nav><a href="#install">Install</a><a href="https://github.com/mcaupybugs/ThatClip">GitHub</a></nav>
+</header>
+
+<main id="top">
+  <section class="intro">
+    <h1>Find a moment in your videos by describing it.</h1>
+    <p>Choose a folder and type what you remember. ThatClip opens the right video at the right second. It’s a free app for Mac, Windows and Linux, and your footage never leaves your computer.</p>
+  </section>
+
+  <section class="try" aria-label="Try a search">
+    <p class="hint">Pick a search to see what the app found in a folder of 28 clips from my camera.</p>
+    <div id="searches"></div>
+    <div id="hits" aria-live="polite"></div>
+    <noscript><img class="still" src="demo.jpg" alt="ThatClip showing five matches for a stone arch over turquoise water"></noscript>
+  </section>
+
+  <section class="split">
+    <div>
+      <h2>It scores every second</h2>
+      <p>ThatClip looks at one frame from each second of video and compares it with your words. Here is one eight-second clip, searched for “palm tree at sunset”. The brighter the yellow, the closer the match, and the video opens at the brightest part.</p>
+    </div>
+    <div id="strip"></div>
+  </section>
+
+  <section>
+    <h2>The whole app is a search box and your footage</h2>
+    <video id="demo" controls muted playsinline preload="none" poster="demo.jpg" src="demo.mp4" width="1640" height="962" aria-label="Screen recording of four searches in ThatClip"></video>
+    <p class="note">An unedited recording on an M2 Mac mini, with the same 28 clips and a script doing the typing. Matches appear as you type. Move the pointer across a match to look through the clip, and click to play it.</p>
+  </section>
+
+  <section id="install">
+    <h2>Install it</h2>
+    <div class="commands">
+      <div><h3>Mac or Linux</h3><code>curl -fsSL https://raw.githubusercontent.com/mcaupybugs/ThatClip/main/install.sh | bash</code><button>Copy</button></div>
+      <div><h3>Windows, in PowerShell</h3><code>irm https://raw.githubusercontent.com/mcaupybugs/ThatClip/main/install.ps1 | iex</code><button>Copy</button></div>
+    </div>
+    <p class="note">You need a Mac with an Apple chip and macOS 13, or a PC with Windows 10 or Ubuntu 22.04. Newer versions work too. When it first opens, ThatClip downloads its search model, which is 1.7 GB.</p>
+  </section>
+
+  <section class="questions">
+    <h2>Questions</h2>
+    <dl>
+      <div><dt>Does anything get uploaded?</dt><dd>No. The search runs on your computer. The app goes online once, to download its model, and after that it works without a connection.</dd></div>
+      <div><dt>How long does it take to read my videos?</dt><dd>An hour of footage takes about 10 minutes on an M2 Mac mini. Windows and Linux use the processor instead of the graphics chip, so they are slower. You can pause it, and each video is only read once.</dd></div>
+      <div><dt>What can’t it find?</dt><dd>It doesn’t search speech. It judges single frames, so it can’t tell a door opening from a door closing. It also always shows its five closest matches, even when you never filmed the thing you typed.</dd></div>
+      <div><dt>Does it change my videos?</dt><dd>No, it only reads them. It keeps a small picture of each second in its own folder, and your files stay where they are.</dd></div>
+      <div><dt>Why is the installer a command?</dt><dd>Signing an app so it opens without a warning costs money every year, and ThatClip is free. The command downloads the app from GitHub, checks that it arrived intact and puts it in place. You can <a href="https://github.com/mcaupybugs/ThatClip/blob/main/install.sh">read the script</a> first.</dd></div>
+      <div><dt>Do I need anything else?</dt><dd>ThatClip reads videos with ffmpeg, a free video tool. The installer adds it on Windows, and on a Mac that has Homebrew. Anywhere else it tells you the command to run.</dd></div>
+    </dl>
+  </section>
+</main>
+
+<footer>
+  <p>ThatClip is open source under the MIT licence. Made by <a href="https://mcaupybugs.github.io/">Vishal Yadav</a>, who also made <a href="https://mcaupybugs.github.io/tazyy/">tazyy</a>, an offline voice typing app.</p>
+</footer>
+</body>
+</html>

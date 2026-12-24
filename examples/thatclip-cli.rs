@@ -1,4 +1,5 @@
-//! For development: fetch <model>, index <data dir> <model> <folder>..., or search <data dir> <model> <words>...
+//! For development: fetch <model>, index <data dir> <model> <folder>..., search <data dir> <model> <words>...,
+//! or json (the same as search, for programs).
 use std::{path::Path, time::Instant};
 use thatclip::{index, model, search, store::Store};
 fn main() -> anyhow::Result<()> {
@@ -23,6 +24,10 @@ fn main() -> anyhow::Result<()> {
             let t = Instant::now();
             let v = text.embed(q)?;
             let hits = search::search(&videos, &v, 5);
+            if a[0] == "json" {
+                println!("{}", serde_json::json!({ "words": q, "hits": hits }));
+                continue;
+            }
             println!("\n{q}  ({:.0?})", t.elapsed());
             for h in hits { println!("  {:.3} {:>3}s {}", h.score, h.sec, h.path); }
         }
