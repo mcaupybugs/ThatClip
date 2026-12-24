@@ -81,3 +81,4 @@ dialog::backdrop { background: rgb(0 0 0 / .55); }
 #viewer-info > div { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 #viewer-name { margin-right: 12px; font-weight: 550; }
 #viewer-folder { color: var(--dim); }
+#words:disabled { visibility: hidden; }

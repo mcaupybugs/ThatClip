@@ -132,7 +132,12 @@ async function update() {
   $("welcome").hidden = !none;
   $("first-download").hidden = state.model_ready;
   $("open-folders").hidden = none;
-  $("words").disabled = none;
+  // No search box until there is something to search.
+  const box = $("words"), searchable = state.model_ready && state.videos > 0;
+  if (box.disabled === searchable) {
+    box.disabled = !searchable;
+    if (searchable && !document.querySelector("dialog[open]")) box.focus();
+  }
 
   let text = "", part = null, button = null;
   if (!state.ffmpeg) {
