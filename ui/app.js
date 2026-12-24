@@ -225,7 +225,7 @@ async function view(i, sec) {
   catch { return video.onerror(); }
   if (open !== i) return;
   video.poster = frameUrl(clip.video, sec);
-  video.src = convertFileSrc(file) + "#t=" + sec;
+  video.src = (file.startsWith("http://127.0.0.1:") ? file : convertFileSrc(file)) + "#t=" + sec;
   video.play().catch(() => {});
 }
 function closeViewer() { $("viewer").close(); }

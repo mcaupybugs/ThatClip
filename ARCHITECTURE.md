@@ -26,7 +26,7 @@ The yellow line under a match has one piece per second. Its brightness runs from
 
 ## The window
 
-`ui/` is plain HTML, CSS and JavaScript. `main.rs` offers it a few commands, plus `frame://` for the stored pictures. The window can only play a video after asking `unlock` for it, and `unlock` only allows videos that are in the index.
+`ui/` is plain HTML, CSS and JavaScript. `main.rs` offers it a few commands, plus `frame://` for the stored pictures. The window can only play a video after asking `unlock` for it, and `unlock` only allows videos that are in the index. On Linux the web view won't play files that way, so `serve.rs` hands them over from a small server that only this computer can reach, at an address that can't be guessed.
 
 ## The model
 

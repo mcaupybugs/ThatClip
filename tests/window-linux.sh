@@ -14,4 +14,8 @@ xdotool key Return; sleep 1; xdotool key Return
 sleep 6
 import -window root smoke/3-video.png
 kill -0 $app
+# The bottom line turns this colour when a video can't be played in the window.
+trouble=$(convert smoke/3-video.png -crop 1280x60+0+775 +repage -fuzz 4% -fill white -opaque '#ff9d8a' -fill black +opaque white -format '%[fx:mean*w*h]' info:)
+echo "problem pixels: $trouble"
 kill $app
+awk "BEGIN { exit !($trouble < 5) }"

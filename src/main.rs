@@ -19,6 +19,7 @@ use thatclip::{
     index::{self, Control, Progress},
     model::Text,
     search::{self, Hit},
+    serve::Server,
     store::{Folder, Store, Video},
     video,
 };
@@ -44,6 +45,8 @@ struct App {
     problem: Mutex<Option<String>>,
     downloading: AtomicBool,
     downloaded: Mutex<Option<u64>>,
+    /// Only on Linux, where the window can't play files directly.
+    server: Option<Server>,
 }
 
 type Shared = Arc<App>;
@@ -186,11 +189,14 @@ fn browse(app: State<Shared>, limit: usize) -> Vec<Hit> {
 
 /// The window can only play videos that were opened through here, and only ones in the index.
 #[tauri::command(async)]
-fn unlock(handle: AppHandle, app: State<Shared>, video: i64) -> Answer<PathBuf> {
+fn unlock(handle: AppHandle, app: State<Shared>, video: i64) -> Answer<String> {
     let path = app.videos.read().unwrap().iter().find(|v| v.id == video).map(|v| v.path.clone());
     let file = PathBuf::from(path.ok_or("This video is no longer in the index.")?).canonicalize().map_err(say)?;
+    if let Some(server) = &app.server {
+        return Ok(server.address(&file));
+    }
     handle.asset_protocol_scope().allow_file(&file).map_err(say)?;
-    Ok(file)
+    Ok(file.to_string_lossy().into_owned())
 }
 
 #[tauri::command(async)]
@@ -312,6 +318,7 @@ fn main() {
                 problem: Mutex::default(),
                 downloading: AtomicBool::new(false),
                 downloaded: Mutex::default(),
+                server: if cfg!(target_os = "linux") { Some(Server::start()?) } else { None },
                 dir,
             });
             tauri.manage(app.clone());
